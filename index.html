@@ -132,9 +132,9 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 .cr.v:hover i,.cr.v:focus-visible i{opacity:1;transform:translate(3px,-3px)}
 .ev{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:12px;vertical-align:middle;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:500;line-height:1;font-family:inherit;cursor:pointer;transition:all .5s var(--ease)}
 .ev:hover,.ev:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink);transform:translate(2px,-2px)}
-.mdl{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px);background:rgba(13,13,13,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+.mdl{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px);background:rgba(13,13,13,.7);opacity:0;visibility:hidden;transition:opacity .22s var(--ease),visibility .22s}
 .mdl.open{opacity:1;visibility:visible}
-.mbx{position:relative;display:flex;flex-direction:column;width:min(1000px,100%);max-height:100%;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(18px) scale(.98);transition:transform .45s var(--ease)}
+.mbx{position:relative;display:flex;flex-direction:column;width:min(1000px,100%);max-height:100%;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 24px 56px rgba(0,0,0,.3);transform:translateY(8px) scale(.99);transition:transform .24s var(--ease)}
 .mdl.open .mbx{transform:none}
 .mhd{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 22px;border-bottom:1px solid var(--line)}
 .mhd b{flex:1;min-width:0;font-size:16px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -289,7 +289,7 @@ document.body.append(m);
 const bd=$('#mbd',m),tt=$('#mtt',m),dw=$('#mdw',m),xb=$('.mx',m);let last=null,pdfLib=null;
 function close(){if(!m.classList.contains('open'))return;m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>{if(!m.classList.contains('open'))bd.innerHTML=''},350);if(last)last.focus()}
 function open(title,href){last=document.activeElement;tt.textContent=title;dw.href=href;bd.innerHTML='';bd.scrollTop=0;m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>xb.focus(),50)}
-function showImg(src,title){open(title,src);const im=new Image();im.alt=title;im.src=src;bd.append(im)}
+function showImg(src,title){open(title,src);const im=new Image();im.alt=title;im.decoding='async';im.src=src;bd.append(im)}
 function loadPdfJs(){if(pdfLib)return pdfLib;pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)};s.onerror=no;document.head.append(s)});return pdfLib}
 async function showPdf(src,title){open(title,src);bd.innerHTML='<div class="mld">Loading…</div>';
 try{const lib=await loadPdfJs(),doc=await lib.getDocument(src).promise;if(!m.classList.contains('open'))return;bd.innerHTML='';
