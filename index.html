@@ -130,7 +130,11 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 .cr.v{cursor:pointer}
 .cr.v i{opacity:.45;transform:none}
 .cr.v:hover i,.cr.v:focus-visible i{opacity:1;transform:translate(3px,-3px)}
-.ev{display:inline-grid;place-items:center;min-width:64px;height:34px;padding:0 12px;margin-left:12px;vertical-align:middle;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:500;line-height:1;font-family:inherit;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.ev{position:relative;display:inline-grid;place-items:center;min-width:64px;height:34px;padding:0 12px;margin-left:12px;vertical-align:middle;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:500;line-height:1;font-family:inherit;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.ev-arrow,.ev-label{position:absolute;transition:opacity .15s ease,transform .15s ease}
+.ev-arrow{opacity:1}.ev-label{opacity:0;transform:translateY(2px)}
+.ev:hover .ev-arrow,.ev:focus-visible .ev-arrow{opacity:0;transform:translateY(-2px)}
+.ev:hover .ev-label,.ev:focus-visible .ev-label{opacity:1;transform:none}
 .ev:hover,.ev:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink);transform:translate(2px,-2px)}
 .mdl{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px);background:rgba(13,13,13,.7);opacity:0;visibility:hidden;transition:opacity .22s var(--ease),visibility .22s}
 .mdl.open{opacity:1;visibility:visible}
@@ -254,7 +258,7 @@ E.splice(4,0,["Oct 2024 – Apr 2026","Business Solutions Developer (Freelance)"
 const experienceDocuments={"Grow Group Healthcare Solutions, Egypt":"Grow.pdf","Netmedias Leashares Sdn Bhd, Malaysia":"NEt.pdf","Wage":"Wage.pdf"};
 const tl=$('#tl');E.forEach(e=>{const s=document.createElement('div');s.className='st';s.innerHTML=`<small>${e[0]}</small><h3>${e[1]}${e[4]?`<button class="ev" type="button" data-img="certs/${e[4]}.jpg" data-title="${e[1]}" aria-label="View certificate: ${e[1]}">↗</button>`:''}</h3><div class="pl">${e[2]}</div>${e[3].length?'<ul>'+e[3].map(x=>`<li>${x}</li>`).join('')+'</ul>':''}`;tl.append(s)});
 E.forEach((e,i)=>{const file=experienceDocuments[e[2]];if(!file)return;const b=document.createElement('button');b.className='ev';b.type='button';b.dataset.pdf=file;b.dataset.title=e[1];b.setAttribute('aria-label','View experience PDF: '+e[1]);$$('.st')[i].querySelector('h3').append(' ',b)});
-$$('.ev').forEach(b=>b.textContent='↗');
+$$('.ev').forEach(b=>{b.textContent='';const arrow=document.createElement('span'),label=document.createElement('span');arrow.className='ev-arrow';arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');label.className='ev-label';label.textContent='View';label.setAttribute('aria-hidden','true');b.append(arrow,label)});
 tl.insertAdjacentHTML('beforeend','<div class="nx">Next — <i>Your team?</i></div>');
 const ct=$('#ct');ct.innerHTML=ct.innerHTML.split('<br>').map(l=>[...l].map(c=>c==' '?' ':`<span aria-hidden="true">${c}</span>`).join('')).join('<br>');
 $('#cpy').onclick=()=>{try{navigator.clipboard.writeText('Marwan-walid@outlook.my')}catch(e){}$('#cps').textContent='Copied ✓';setTimeout(()=>$('#cps').textContent='',1800)};
@@ -305,8 +309,8 @@ xb.onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 m.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...m.querySelectorAll('a[href],button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 document.addEventListener('click',e=>{const cv=e.target.closest('[data-cv]');if(cv){e.preventDefault();showPdf(cv.getAttribute('href'),'Marwan Hassan — CV');return}
-const pdf=e.target.closest('[data-pdf]');if(pdf){e.preventDefault();pdf.textContent='View';showPdf(pdf.dataset.pdf,pdf.dataset.title);return}
-const t=e.target.closest('[data-img]');if(t){e.preventDefault();if(t.classList.contains('ev'))t.textContent='View';showImg(t.dataset.img,t.dataset.title)}});
+const pdf=e.target.closest('[data-pdf]');if(pdf){e.preventDefault();showPdf(pdf.dataset.pdf,pdf.dataset.title);return}
+const t=e.target.closest('[data-img]');if(t){e.preventDefault();showImg(t.dataset.img,t.dataset.title)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.cr.v')){e.preventDefault();showImg(e.target.dataset.img,e.target.dataset.title)}});
 })();
 </script></body></html>
