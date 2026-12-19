@@ -254,7 +254,7 @@ E.splice(4,0,["Oct 2024 – Apr 2026","Business Solutions Developer (Freelance)"
 const experienceDocuments={"Grow Group Healthcare Solutions, Egypt":"Grow.pdf","Netmedias Leashares Sdn Bhd, Malaysia":"NEt.pdf","Wage":"Wage.pdf"};
 const tl=$('#tl');E.forEach(e=>{const s=document.createElement('div');s.className='st';s.innerHTML=`<small>${e[0]}</small><h3>${e[1]}${e[4]?`<button class="ev" type="button" data-img="certs/${e[4]}.jpg" data-title="${e[1]}" aria-label="View certificate: ${e[1]}">↗</button>`:''}</h3><div class="pl">${e[2]}</div>${e[3].length?'<ul>'+e[3].map(x=>`<li>${x}</li>`).join('')+'</ul>':''}`;tl.append(s)});
 E.forEach((e,i)=>{const file=experienceDocuments[e[2]];if(!file)return;const b=document.createElement('button');b.className='ev';b.type='button';b.dataset.pdf=file;b.dataset.title=e[1];b.setAttribute('aria-label','View experience PDF: '+e[1]);$$('.st')[i].querySelector('h3').append(' ',b)});
-$$('.ev').forEach(b=>b.textContent='View');
+$$('.ev').forEach(b=>b.textContent='↗');
 tl.insertAdjacentHTML('beforeend','<div class="nx">Next — <i>Your team?</i></div>');
 const ct=$('#ct');ct.innerHTML=ct.innerHTML.split('<br>').map(l=>[...l].map(c=>c==' '?' ':`<span aria-hidden="true">${c}</span>`).join('')).join('<br>');
 $('#cpy').onclick=()=>{try{navigator.clipboard.writeText('Marwan-walid@outlook.my')}catch(e){}$('#cps').textContent='Copied ✓';setTimeout(()=>$('#cps').textContent='',1800)};
@@ -305,8 +305,8 @@ xb.onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 m.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...m.querySelectorAll('a[href],button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 document.addEventListener('click',e=>{const cv=e.target.closest('[data-cv]');if(cv){e.preventDefault();showPdf(cv.getAttribute('href'),'Marwan Hassan — CV');return}
-const pdf=e.target.closest('[data-pdf]');if(pdf){e.preventDefault();showPdf(pdf.dataset.pdf,pdf.dataset.title);return}
-const t=e.target.closest('[data-img]');if(t){e.preventDefault();showImg(t.dataset.img,t.dataset.title)}});
+const pdf=e.target.closest('[data-pdf]');if(pdf){e.preventDefault();pdf.textContent='View';showPdf(pdf.dataset.pdf,pdf.dataset.title);return}
+const t=e.target.closest('[data-img]');if(t){e.preventDefault();if(t.classList.contains('ev'))t.textContent='View';showImg(t.dataset.img,t.dataset.title)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.cr.v')){e.preventDefault();showImg(e.target.dataset.img,e.target.dataset.title)}});
 })();
 </script></body></html>
